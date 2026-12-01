@@ -11,6 +11,12 @@ body {
     background: linear-gradient(135deg, #6D28D9, #ebebeb);
     color: #FFFFFF;
     text-align: center;
+
+    img {
+        max-width: 100%;
+        height: auto;
+        margin-bottom: 20px;
+    }
 }
 
 h1 {
