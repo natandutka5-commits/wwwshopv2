@@ -28,16 +28,16 @@
 <button id="przycisk-kontakt">Kontakt</button>
 
 <dialog id="okno-zamowienia">
-  <form id="formularz-zamowienia" method="dialog">
+  <form id="formularz-zamowienia" action="https://formspree.io/f/mdegqvwn" method="POST">
     <h2>Opis zamówienia i kontakt</h2>
 
-    <label for="email-klienta">Twój e-mail:</label><br>
+    <label for="email-klienta"> (wwwwitrynkishop.pl@gmail.com):</label><br>
     <input type="email" id="email-klienta" name="email" required placeholder="jan@przyklad.pl"><br><br>
 
     <label for="opis-zamowienia">Wpisz opis zamówienia:</label><br>
-    <textarea id="opis-zamowienia" name="opis" rows="4" required placeholder="Opisz, czego potrzebujesz, podaj ilość, kolor lub termin..."></textarea><br><br>
+    <textarea id="opis-zamowienia" name="opis_zamowienia" rows="4" required placeholder="Opisz, czego potrzebujesz, podaj ilość, kolor lub termin..."></textarea><br><br>
 
-    <button type="submit">Wyślij</button>
+    <button type="submit">Wyślij zamówienie</button>
     <button type="button" id="zamknij-okno">Anuluj</button>
   </form>
 </dialog>
@@ -66,33 +66,15 @@
   const przyciskOtworz = document.getElementById('przycisk-kontakt');
   const przyciskZamknij = document.getElementById('zamknij-okno');
   const okno = document.getElementById('okno-zamowienia');
-  const formularz = document.getElementById('formularz-zamowienia');
   const textareaOpis = document.getElementById('opis-zamowienia');
 
   przyciskOtworz.addEventListener('click', () => {
     okno.showModal();
-    textareaOpis.focus(); // od razu ustawia kursor w polu wpisywania
+    textareaOpis.focus();
   });
 
   przyciskZamknij.addEventListener('click', () => {
     okno.close();
-  });
-
-  // Obsługa wysłania formularza
-  formularz.addEventListener('submit', (event) => {
-    event.preventDefault(); // zapobiega domyślnemu zamknięciu bez obsłużenia danych
-
-    const email = document.getElementById('email-klienta').value;
-    const opis = textareaOpis.value;
-
-    console.log('E-mail:', email);
-    console.log('Opis zamówienia:', opis);
-
-    // Tutaj normalnie wysyłasz dane np. przez fetch() na swój serwer lub API
-    alert('Dziękujemy! Twój opis zamówienia został zapisany.');
-
-    formularz.reset(); // czyści pola po wysłaniu
-    okno.close();      // zamyka okno
   });
 </script>
 
