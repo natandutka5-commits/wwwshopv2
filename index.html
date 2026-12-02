@@ -24,8 +24,76 @@
             background-color: #111827;
         }
     </style>
-    <button id="kontaktButton">kontakt</button>
+   <!-- 1. Przycisk wywołujący okno -->
+<button id="przycisk-kontakt">Kontakt</button>
 
-</body>
+<dialog id="okno-zamowienia">
+  <form id="formularz-zamowienia" method="dialog">
+    <h2>Opis zamówienia i kontakt</h2>
+
+    <label for="email-klienta">Twój e-mail:</label><br>
+    <input type="email" id="email-klienta" name="email" required placeholder="jan@przyklad.pl"><br><br>
+
+    <label for="opis-zamowienia">Wpisz opis zamówienia:</label><br>
+    <textarea id="opis-zamowienia" name="opis" rows="4" required placeholder="Opisz, czego potrzebujesz, podaj ilość, kolor lub termin..."></textarea><br><br>
+
+    <button type="submit">Wyślij</button>
+    <button type="button" id="zamknij-okno">Anuluj</button>
+  </form>
+</dialog>
+
+<style>
+  dialog {
+    border: none;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+  dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+  }
+  textarea, input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    margin-top: 4px;
+  }
+</style>
+
+<script>
+  const przyciskOtworz = document.getElementById('przycisk-kontakt');
+  const przyciskZamknij = document.getElementById('zamknij-okno');
+  const okno = document.getElementById('okno-zamowienia');
+  const formularz = document.getElementById('formularz-zamowienia');
+  const textareaOpis = document.getElementById('opis-zamowienia');
+
+  przyciskOtworz.addEventListener('click', () => {
+    okno.showModal();
+    textareaOpis.focus(); // od razu ustawia kursor w polu wpisywania
+  });
+
+  przyciskZamknij.addEventListener('click', () => {
+    okno.close();
+  });
+
+  // Obsługa wysłania formularza
+  formularz.addEventListener('submit', (event) => {
+    event.preventDefault(); // zapobiega domyślnemu zamknięciu bez obsłużenia danych
+
+    const email = document.getElementById('email-klienta').value;
+    const opis = textareaOpis.value;
+
+    console.log('E-mail:', email);
+    console.log('Opis zamówienia:', opis);
+
+    // Tutaj normalnie wysyłasz dane np. przez fetch() na swój serwer lub API
+    alert('Dziękujemy! Twój opis zamówienia został zapisany.');
+
+    formularz.reset(); // czyści pola po wysłaniu
+    okno.close();      // zamyka okno
+  });
+</script>
 
 </html>
