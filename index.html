@@ -1,68 +1,164 @@
 <!DOCTYPE html>
+
 <html lang="pl">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>wwwshop.pl</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+<head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">     <title>wwwshop.pl\</title>     <link rel="stylesheet" href="style.css"> </head>
 
 <body>
-    <h1>witaj w naszym sklepie</h1>
-    <p>Kup teraz stronę spersonalizowaną pod siebie</p>
-    <p>Oferty dla każdego</p>
-    <p></p>
-    <p></p>
-    <p>Wpełni sprawdzony i działający kod gotowy do działania wraz z personalizacją według twoich potrzeb</p>
-    <style>
-        body {
-            font-family: arial, sans-serif;
-            background-color: #111827;
-        }
-    </style>
-   <!-- 1. Przycisk wywołujący okno -->
-<button type="button" id="przycisk-kup">Kup</button>
 
-<dialog id="okno-zamowienia">
-  <form id="formularz-zamowienia" action="https://formspree.io/f/mdegqvwn" method="POST">
-    <h2 id="tytul-okna">Zamówienie i kontakt</h2>
 
-    <label for="email-klienta">Twój e-mail:</label><br>
-    <input type="email" id="email-klienta" name="email" required placeholder="jan@przyklad.pl"><br><br>
+<!-- PRZYCISK CENNIK -->
+<button class="cennik" id="przycisk-cennik">
+    Cennik
+</button>
 
-    <label for="opis-zamowienia">Wpisz opis zamówienia:</label><br>
-    <textarea id="opis-zamowienia" name="opis_zamowienia" rows="4" required placeholder="Opisz zamówienie..."></textarea><br><br>
+<h1>Witaj w naszym sklepie</h1>
 
-    <button type="submit">Wyślij zamówienie</button>
-    <button type="button" id="zamknij-okno">Anuluj</button>
-  </form>
+<p>Kup teraz stronę spersonalizowaną pod siebie</p>
+<p>Oferty dla każdego</p>
+
+<p>
+    W pełni sprawdzony i działający kod gotowy do działania
+    wraz z personalizacją według twoich potrzeb.
+</p>
+
+<button type="button" id="przycisk-kup">
+    Kup
+</button>
+
+
+<!-- OKNO CENNIKA -->
+<dialog id="okno-cennika">
+
+    <h1>Nasze pakiety</h1>
+
+    <h2>Pakiet Basic</h2>
+    <p>Podstawowe funkcje</p>
+    <p>20 zł</p>
+
+    <h2>Pakiet Standardowy</h2>
+    <p>Więcej możliwości</p>
+    <p>40 zł</p>
+
+    <h2>Pakiet Premium</h2>
+    <p>Wszystkie funkcje</p>
+    <p>60 zł</p>
+
+    <button type="button" id="zamknij-cennik">
+        Zamknij
+    </button>
+
 </dialog>
 
+
+<!-- OKNO ZAMÓWIENIA -->
+<dialog id="okno-zamowienia">
+
+    <form action="https://formspree.io/f/mdegqvwn" method="POST">
+
+        <h2>Wybierz swój pakiet</h2>
+
+        <label for="pakiet">Wybierz pakiet:</label>
+
+        <select name="pakiet" id="pakiet" required>
+
+            <option value="">Wybierz pakiet</option>
+
+            <option value="Basic - 20 zł">
+                Basic - 20 zł
+            </option>
+
+            <option value="Standardowy - 40 zł">
+                Standardowy - 40 zł
+            </option>
+
+            <option value="Premium - 60 zł">
+                Premium - 60 zł
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <label for="email-klienta">Twój e-mail:</label>
+
+        <input
+            type="email"
+            id="email-klienta"
+            name="email"
+            required
+            placeholder="jan@gmail.com"
+        >
+
+        <br><br>
+
+        <label for="opis-zamowienia">Opis zamówienia:</label>
+
+        <textarea
+            id="opis-zamowienia"
+            name="opis_zamowienia"
+            rows="4"
+            required
+            placeholder="Opisz czego potrzebujesz..."
+        ></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Wyślij zamówienie
+        </button>
+
+        <button type="button" id="zamknij-zamowienie">
+            Anuluj
+        </button>
+
+    </form>
+
+</dialog>
+
+
+<!-- JAVASCRIPT -->
 <script>
-  const przyciskKup = document.getElementById('przycisk-kup');
-  const przyciskZamknij = document.getElementById('zamknij-okno');
-  const okno = document.getElementById('okno-zamowienia');
-  const tytulOkna = document.getElementById('tytul-okna');
-  const textareaOpis = document.getElementById('opis-zamowienia');
 
-  if (przyciskKup && okno) {
-    przyciskKup.addEventListener('click', () => {
-      if (tytulOkna) tytulOkna.textContent = 'Zamówienie i kontakt';
-      okno.showModal();
-      if (textareaOpis) textareaOpis.focus();
-    });
-  }
+    document.addEventListener("DOMContentLoaded", function() {
 
-  if (przyciskZamknij && okno) {
-    przyciskZamknij.addEventListener('click', () => {
-      okno.close();
+        // CENNIK
+
+        const cennik = document.getElementById("okno-cennika");
+
+        const przyciskCennik = document.getElementById("przycisk-cennik");
+
+        const zamknijCennik = document.getElementById("zamknij-cennik");
+
+        przyciskCennik.addEventListener("click", function() {
+            cennik.showModal();
+        });
+
+        zamknijCennik.addEventListener("click", function() {
+            cennik.close();
+        });
+
+
+        // ZAMÓWIENIE
+
+        const zamowienie = document.getElementById("okno-zamowienia");
+
+        const przyciskKup = document.getElementById("przycisk-kup");
+
+        const zamknijZamowienie = document.getElementById("zamknij-zamowienie");
+
+        przyciskKup.addEventListener("click", function() {
+            zamowienie.showModal();
+        });
+
+        zamknijZamowienie.addEventListener("click", function() {
+            zamowienie.close();
+        });
+
     });
-  }
+
 </script>
-<body>
-  <p></p>
-  <p></p>
-  <img src="Zrzut ekranu 2026-12-01 212359.png" alt="Zdjęcie 1"></body>
-  </body>
+
+
+</body> 
 </html>
