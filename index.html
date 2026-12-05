@@ -1,187 +1,257 @@
 <!DOCTYPE html>
-
 <html lang="pl">
-
-<head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">     <title>wwwshop.pl\</title>     <link rel="stylesheet" href="style.css"> </head>
-
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wwwshop.pl | Twój świat kodowania</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
 <body>
 
+<header class="navbar">
+    <a href="#" class="logo">www.<span>witrynkshop</span>.pl</a>
+    <nav>
+        <a href="#start">Start</a>
+        <a href="#oferta">Oferta</a>
+        <a href="#kontakt">Kontakt</a>
+    </nav>
+    <button class="nav-button" id="przycisk-cennik">Cennik ↗</button>
+</header>
 
-<!-- PRZYCISK CENNIK -->
-<button class="cennik" id="przycisk-cennik">
-    Cennik
-</button>
+<main>
+    <section class="hero" id="start">
+        <div class="hero-content">
+            <div class="badge">✦ TWORZYMY INTERNET PRZYSZŁOŚCI</div>
+            <h1>Twój pomysł.<br><span>Nasz kod.</span></h1>
+            <p>
+                Zamień swoją wizję w stronę internetową.
+                Wybierz pakiet i zacznij tworzyć coś wyjątkowego.
+            </p>
+            <div class="hero-buttons">
+                <a href="#oferta" class="main-button">Zobacz ofertę →</a>
+                <button class="secondary-button" id="przycisk-kup">Zamów stronę</button>
+            </div>
+            <div class="hero-stats">
+                <div><strong>4</strong><small>Pakiety</small></div>
+                <div><strong>100%</strong><small>Zaangażowania</small></div>
+                <div><strong>∞</strong><small>Możliwości</small></div>
+            </div>
+        </div>
 
-<h1>Witaj w naszym sklepie</h1>
+        <div class="hero-visual">
+            <div class="glow"></div>
+            <div class="code-window">
+                <div class="window-top">
+                    <div class="dots"><i></i><i></i><i></i></div>
+                    <span>website.html</span>
+                </div>
+                <div class="code-content">
+                    <p><span class="pink">&lt;html</span><span class="blue">&gt;</span></p>
+                    <p class="indent"><span class="pink">&lt;head&gt;</span></p>
+                    <p class="indent2"><span class="purple">&lt;title&gt;</span>My Website<span class="purple">&lt;/title&gt;</span></p>
+                    <p class="indent"><span class="pink">&lt;/head&gt;</span></p>
+                    <p class="indent"><span class="pink">&lt;body&gt;</span></p>
+                    <p class="indent2"><span class="blue">&lt;h1&gt;</span>Hello World!<span class="blue">&lt;/h1&gt;</span></p>
+                    <p class="indent2"><span class="green">&lt;p&gt;</span>Dream big.<span class="green">&lt;/p&gt;</span></p>
+                    <p class="indent"><span class="pink">&lt;/body&gt;</span></p>
+                    <p><span class="pink">&lt;/html&gt;</span></p>
+                    <div class="cursor"></div>
+                </div>
+                <div class="code-footer"><span>●</span> Wszystko zaczyna się od pomysłu</div>
+            </div>
+            <div class="floating-card card-one">✦ HTML & CSS</div>
+            <div class="floating-card card-two">{" "} &lt;/&gt; CODE</div>
+        </div>
+    </section>
 
-<p>Kup teraz stronę spersonalizowaną pod siebie</p>
-<p>Oferty dla każdego</p>
+    <section class="intro reveal">
+        <div class="section-label">01 / NASZA MISJA</div>
+        <h2>Nie tylko strona.<br><span>Twoja wizytówka w sieci.</span></h2>
+        <p>Tworzymy strony internetowe z pomysłem. Ty opowiadasz nam, czego potrzebujesz, a my zajmujemy się kodem.</p>
+    </section>
 
-<p>
-    W pełni sprawdzony i działający kod gotowy do działania
-    wraz z personalizacją według twoich potrzeb.
-</p>
+    <section class="gallery reveal">
+        <div class="gallery-card gallery-main">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85" alt="Programista pracujący przy komputerze">
+            <div class="gallery-caption">
+                <span>01</span>
+                <h3>Pomysł zamieniamy w projekt</h3>
+            </div>
+        </div>
+        <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=85" alt="Kolorowy kod programistyczny">
+            <div class="gallery-caption">
+                <span>02</span>
+                <h3>Każda linia ma znaczenie</h3>
+            </div>
+        </div>
+        <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="Technologia i elektronika">
+            <div class="gallery-caption">
+                <span>03</span>
+                <h3>Technologia bez granic</h3>
+            </div>
+        </div>
+    </section>
 
-<button type="button" id="przycisk-kup">
-    Kup
-</button>
+    <section class="pricing reveal" id="oferta">
+        <div class="section-label">02 / WYBIERZ SWÓJ PAKIET</div>
+        <h2>Znajdź coś <span>dla siebie.</span></h2>
+        <p class="section-description">Od prostych projektów po rozbudowane strony.</p>
 
+        <div class="pricing-grid">
+            <article class="price-card">
+                <div class="package-icon">&lt;/&gt;</div>
+                <h3>Testowy</h3>
+                <p>Na początek przygody.</p>
+                <div class="price">0 zł</div>
+                <ul>
+                    <li>Około 100 linii kodu</li>
+                    <li>Bez personalizacji</li>
+                    <li>Jednorazowe zamówienie</li>
+                </ul>
+                <button class="package-button" data-package="Testowy">Wybierz pakiet →</button>
+            </article>
 
-<!-- OKNO CENNIKA -->
+            <article class="price-card">
+                <div class="package-icon">01</div>
+                <h3>Basic</h3>
+                <p>Prosty projekt z pomysłem.</p>
+                <div class="price">20 zł</div>
+                <ul>
+                    <li>Około 250 linii kodu</li>
+                    <li>Personalizacja gratis</li>
+                    <li>Indywidualny projekt</li>
+                </ul>
+                <button class="package-button" data-package="Basic">Wybierz pakiet →</button>
+            </article>
+
+            <article class="price-card featured">
+                <div class="popular">POPULARNY</div>
+                <div class="package-icon">02</div>
+                <h3>Standardowy</h3>
+                <p>Więcej możliwości.</p>
+                <div class="price">40 zł</div>
+                <ul>
+                    <li>Około 500 linii kodu</li>
+                    <li>Personalizacja gratis</li>
+                    <li>Więcej funkcjonalności</li>
+                </ul>
+                <button class="package-button" data-package="Standardowy">Wybierz pakiet →</button>
+            </article>
+
+            <article class="price-card">
+                <div class="package-icon">03</div>
+                <h3>Premium</h3>
+                <p>Pełna kreatywność.</p>
+                <div class="price">60 zł</div>
+                <ul>
+                    <li>Około 1000 linii kodu</li>
+                    <li>Personalizacja gratis</li>
+                    <li>Rozbudowany projekt</li>
+                </ul>
+                <button class="package-button" data-package="Premium">Wybierz pakiet →</button>
+            </article>
+        </div>
+    </section>
+
+    <section class="final-cta reveal" id="kontakt">
+        <div class="section-label">03 / CZAS NA TWÓJ PROJEKT</div>
+        <h2>Masz pomysł?<br><span>Zakodujmy go.</span></h2>
+        <p>Wybierz pakiet i opowiedz nam, co chcesz stworzyć.</p>
+        <button class="main-button" id="przycisk-kup-dol">Złóż zamówienie →</button>
+    </section>
+</main>
+
+<footer>
+    <a href="#" class="logo">www<span>shop</span>.pl</a>
+    <p>Tworzymy z pasją. Linijka po linijce.</p>
+    <small>© 2026 www.witrynkishop.pl</small>
+</footer>
+
 <dialog id="okno-cennika">
-
-    <h1>Nasze pakiety</h1>
-
-    <h2>Pakiet testowy</h2>
-    <p>Testowy pakiet
-      około 100 linijek kodu np. HTML
-      personalizacja za 0zł
-    </p>
-    <p>0 zł</p>
-    <p></p>
-    <p>ten pakiet jest jedno razowy po użyciu ponowny mail z proźbą o strone z tym pakietem będzie odrzucana !!!</p>
-
-    <h2>Pakiet Basic</h2>
-    <p>Podstawowe funkcje
-      około 250 linijek kodu np. HTML
-      personalizacja za 0zł
-    </p>
-    <p>20 zł</p>
-
-    <h2>Pakiet Standardowy</h2>
-    <p>więcej możliwości
-      około 500 linijek kodu
-      personalizacja za 0zł
-    </p>
-    <p>40 zł</p>
-
-    <h2>Pakiet Premium</h2>
-    <p>Wszystkie funkcje
-      około 1000 linijek kodu
-      personalizacja za 0zł
-    </p>
-    <p>60 zł</p>
-
-    <p>pakiety wybierzesz w zakładce kup</p>
-
-    <button type="button" id="zamknij-cennik">
-        Zamknij
-    </button>
-
+    <button class="close-dialog" id="zamknij-cennik">×</button>
+    <div class="section-label">CENNIK</div>
+    <h2>Wybierz swój <span>pakiet</span></h2>
+    <p>Testowy — około 100 linii, bez personalizacji, jednorazowo, 0 zł. Ponowne zamówienia testowe mogą zostać odrzucone.</p>
+    <p>Basic — około 250 linii, personalizacja gratis, 20 zł.</p>
+    <p>Standardowy — około 500 linii, personalizacja gratis, 40 zł.</p>
+    <p>Premium — około 1000 linii, personalizacja gratis, 60 zł.</p>
+    <button class="main-button" id="kup-z-cennika">Zamów teraz →</button>
 </dialog>
 
-
-<!-- OKNO ZAMÓWIENIA -->
 <dialog id="okno-zamowienia">
-
+    <button class="close-dialog" id="zamknij-zamowienie">×</button>
+    <div class="section-label">NOWY PROJEKT</div>
+    <h2>Złóż <span>zamówienie.</span></h2>
     <form action="https://formspree.io/f/mdegqvwn" method="POST">
-
-        <h2>Wybierz swój pakiet</h2>
-
-        <label for="pakiet">Wybierz pakiet:</label>
-
+        <label for="pakiet">Wybierz pakiet</label>
         <select name="pakiet" id="pakiet" required>
-
-            <option value="">Wybierz pakiet</option>
-
-            <option value="Testowy - 0 zł">
-                Testowy - 0 zł  
-            </option>
-            <option value="Basic - 20 zł">
-                Basic - 20 zł
-            </option>
-
-            <option value="Standardowy - 40 zł">
-                Standardowy - 40 zł
-            </option>
-
-            <option value="Premium - 60 zł">
-                Premium - 60 zł
-            </option>
-
+            <option value="Testowy">Testowy — 0 zł</option>
+            <option value="Basic">Basic — 20 zł</option>
+            <option value="Standardowy">Standardowy — 40 zł</option>
+            <option value="Premium">Premium — 60 zł</option>
         </select>
 
-        <br><br>
+        <label for="email-klienta">Twój adres e-mail</label>
+        <input type="email" id="email-klienta" name="email" placeholder="twoj@email.com" required>
 
-        <label for="email-klienta">Twój e-mail:</label>
+        <label for="opis-zamowienia">Opisz swój pomysł</label>
+        <textarea id="opis-zamowienia" name="opis_zamowienia" rows="5" placeholder="Jak ma wyglądać Twoja strona?" required></textarea>
 
-        <input
-            type="email"
-            id="email-klienta"
-            name="email"
-            required
-            placeholder="jan@gmail.com"
-        >
-
-        <br><br>
-
-        <label for="opis-zamowienia">Opis zamówienia:</label>
-
-        <textarea
-            id="opis-zamowienia"
-            name="opis_zamowienia"
-            rows="4"
-            required
-            placeholder="Opisz czego potrzebujesz..."
-        ></textarea>
-
-        <br><br>
-
-        <button type="submit">
-            Wyślij zamówienie
-        </button>
-
-        <button type="button" id="zamknij-zamowienie">
-            Anuluj
-        </button>
-
+        <p class="payment-info"><strong>Płatność tylko przed dostawą.</strong><br>Po wysłaniu zamówienia otrzymasz maila z informacją o terminie płatności.</p>
+        <button type="submit" class="main-button submit-button">Wyślij zamówienie →</button>
     </form>
-
 </dialog>
 
-
-<!-- JAVASCRIPT -->
 <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const cennik = document.getElementById("okno-cennika");
+    const zamowienie = document.getElementById("okno-zamowienia");
+    const pakiet = document.getElementById("pakiet");
 
-    document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("przycisk-cennik").addEventListener("click", () => cennik.showModal());
 
-        // CENNIK
+    function otworzZamowienie(nazwaPakietu) {
+        if (nazwaPakietu) pakiet.value = nazwaPakietu;
+        zamowienie.showModal();
+    }
 
-        const cennik = document.getElementById("okno-cennika");
-
-        const przyciskCennik = document.getElementById("przycisk-cennik");
-
-        const zamknijCennik = document.getElementById("zamknij-cennik");
-
-        przyciskCennik.addEventListener("click", function() {
-            cennik.showModal();
-        });
-
-        zamknijCennik.addEventListener("click", function() {
-            cennik.close();
-        });
-
-
-        // ZAMÓWIENIE
-
-        const zamowienie = document.getElementById("okno-zamowienia");
-
-        const przyciskKup = document.getElementById("przycisk-kup");
-
-        const zamknijZamowienie = document.getElementById("zamknij-zamowienie");
-
-        przyciskKup.addEventListener("click", function() {
-            zamowienie.showModal();
-        });
-
-        zamknijZamowienie.addEventListener("click", function() {
-            zamowienie.close();
-        });
-
+    document.getElementById("przycisk-kup").addEventListener("click", () => otworzZamowienie());
+    document.getElementById("przycisk-kup-dol").addEventListener("click", () => otworzZamowienie());
+    document.getElementById("kup-z-cennika").addEventListener("click", () => {
+        cennik.close();
+        otworzZamowienie();
     });
 
+    document.querySelectorAll(".package-button").forEach(button => {
+        button.addEventListener("click", () => otworzZamowienie(button.dataset.package));
+    });
+
+    document.getElementById("zamknij-cennik").addEventListener("click", () => cennik.close());
+    document.getElementById("zamknij-zamowienie").addEventListener("click", () => zamowienie.close());
+
+    [cennik, zamowienie].forEach(dialog => {
+        dialog.addEventListener("click", event => {
+            if (event.target === dialog) dialog.close();
+        });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal, .gallery-card, .price-card").forEach(element => {
+        observer.observe(element);
+    });
+});
 </script>
 
-
-</body> 
+</body>
 </html>
